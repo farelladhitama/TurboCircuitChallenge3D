@@ -1,0 +1,37 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Visual Studio / IDE generated files
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.tmp
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# System files
+Thumbs.db
+.DS_Store
+
+# Build files
+*.apk
+*.aab
+
+# Other generated files
+UpgradeLog.htm
+.vsconfig
