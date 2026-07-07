@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
@@ -10,6 +11,8 @@ public class GameManager : MonoBehaviour
     public int totalCheckpoints = 2;
     public float timeLimit = 90f;
     public float checkpointTimeBonus = 10f;
+    public float obstaclePenalty = 3f;
+    public int obstacleHit = 0;
     public string nextSceneName = "Level2";
 
     [Header("UI")]
@@ -31,6 +34,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
         currentTime = timeLimit;
 
         if (gameOverPanel != null)
@@ -96,6 +100,27 @@ public class GameManager : MonoBehaviour
             ShowNotification("Checkpoint salah urutan!");
             Debug.Log("Checkpoint salah urutan");
         }
+    }
+
+    public void HitObstacle()
+    {
+        if (gameEnded)
+            return;
+
+        obstacleHit++;
+
+        currentTime -= obstaclePenalty;
+
+        if (currentTime < 0)
+            currentTime = 0;
+
+        UpdateUI();
+
+        ShowNotification("KAMU MENABRAK RINTANGAN! (-3 DETIK)");
+
+        Debug.Log("Jumlah tabrakan : " + obstacleHit);
+
+        PenaltyPopup.Instance.ShowPenalty();
     }
 
     public bool AllCheckpointsPassed()

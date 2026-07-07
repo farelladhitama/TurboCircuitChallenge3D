@@ -7,6 +7,7 @@ public class Checkpoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        // Debug ini membantu kamu melihat di console object apa yang sebenarnya menyentuh checkpoint
         Debug.Log("Ada object masuk checkpoint: " + other.name);
 
         if (hasPassed)
@@ -14,7 +15,9 @@ public class Checkpoint : MonoBehaviour
             return;
         }
 
-        if (other.CompareTag("Player"))
+        // PERBAIKAN: Menggunakan transform.root agar script mengecek Tag "Player" 
+        // pada objek paling induk (mobil utama), bukan pada objek anak/child.
+        if (other.transform.root.CompareTag("Player"))
         {
             Debug.Log("Player melewati Checkpoint " + checkpointNumber);
 
