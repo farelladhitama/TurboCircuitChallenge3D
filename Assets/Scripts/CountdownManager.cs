@@ -12,33 +12,36 @@ public class CountdownManager : MonoBehaviour
     public WheelCarController car;
 
     void Start()
-    {   
-        // Sembunyikan countdown saat awal
+    {
         countdownText.gameObject.SetActive(false);
 
-        // Mobil tidak boleh jalan sebelum countdown selesai
         if (car != null)
             car.canDrive = false;
+
+        // ===== TAMBAHKAN: OTOMATIS START DI SCENE 2 =====
+        string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (sceneName != "Level1")
+        {
+            // Scene 2 langsung jalan tanpa tutorial
+            StartCountdown();
+        }
+        // ===== AKHIR TAMBAHAN =====
     }
 
     public void StartCountdown()
     {
-        // Tutup tutorial
         if (tutorialPanel != null)
             tutorialPanel.SetActive(false);
 
-        // Mulai countdown
         StartCoroutine(Countdown());
     }
 
     IEnumerator Countdown()
     {
-        // Pastikan text aktif
         countdownText.gameObject.SetActive(true);
 
-        // Pastikan tampil jelas
-        countdownText.color = Color.white;
-        countdownText.fontSize = 260;
+        countdownText.color = Color.blue;
+        countdownText.fontSize = 300;
 
         countdownText.text = "3";
         yield return new WaitForSecondsRealtime(1f);
@@ -52,9 +55,18 @@ public class CountdownManager : MonoBehaviour
         countdownText.text = "GO";
         countdownText.color = Color.green;
 
-        // Baru mobil boleh jalan
+        yield return new WaitForSecondsRealtime(1f);
+
         if (car != null)
             car.canDrive = true;
+
+        countdownText.gameObject.SetActive(false);
+
+        // Tampilkan notifikasi "GAME DIMULAI!"
+        if (GameManager.instance != null)
+        {
+            GameManager.instance.ShowNotification("GAME DIMULAI!");
+        }
 
         yield return new WaitForSecondsRealtime(1f);
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
-
+using System.Collections; // Tambahkan ini
 
 public class GameManager : MonoBehaviour
 {
@@ -23,6 +23,9 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
     public GameObject levelCompletePanel;
 
+    [Header("Kontrol Mobil")]
+    public WheelCarController carController;
+
     private int currentCheckpoint = 0;
     private float currentTime;
     private bool gameEnded = false;
@@ -37,27 +40,21 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         currentTime = timeLimit;
 
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(false);
-        }
-
-        if (levelCompletePanel != null)
-        {
-            levelCompletePanel.SetActive(false);
-        }
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
 
         if (notificationText != null)
         {
             notificationText.gameObject.SetActive(true);
             notificationText.text = "";
+            notificationText.color = Color.white;
+            notificationText.fontSize = 70;
+            notificationText.fontStyle = TMPro.FontStyles.Bold;
         }
 
         UpdateUI();
-
-        ShowNotification("GAME DIMULAI!");
+        // HAPUS: ShowNotification("GAME DIMULAI!"); // NOTIFIKASI DIPANGGIL DARI COUNTDOWN
     }
-
     void Update()
     {
         if (gameEnded)
@@ -65,7 +62,10 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        currentTime -= Time.deltaTime;
+        if (carController != null && carController.canDrive)
+        {
+            currentTime -= Time.deltaTime;
+        }
 
         if (currentTime <= 0)
         {
@@ -139,6 +139,11 @@ public class GameManager : MonoBehaviour
         {
             gameEnded = true;
 
+            if (carController != null)
+            {
+                carController.canDrive = false;
+            }
+
             ShowNotification("LEVEL SELESAI!");
 
             if (levelCompletePanel != null)
@@ -146,12 +151,20 @@ public class GameManager : MonoBehaviour
                 levelCompletePanel.SetActive(true);
             }
 
-            Invoke(nameof(LoadNextLevel), 2f);
+            // UBAH: Pakai Coroutine biar lebih lama
+            StartCoroutine(LoadNextLevelWithDelay());
         }
         else
         {
             ShowNotification("Checkpoint belum lengkap!");
         }
+    }
+
+    // TAMBAHKAN COROUTINE INI
+    IEnumerator LoadNextLevelWithDelay()
+    {
+        yield return new WaitForSeconds(3f); // TAMPIL 3 DETIK
+        SceneManager.LoadScene(nextSceneName);
     }
 
     void LoadNextLevel()
@@ -162,6 +175,11 @@ public class GameManager : MonoBehaviour
     void GameOver()
     {
         gameEnded = true;
+
+        if (carController != null)
+        {
+            carController.canDrive = false;
+        }
 
         ShowNotification("WAKTU HABIS!");
 
@@ -207,8 +225,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // ===== TOMBOL GAME OVER =====
     public void RestartLevel()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void GoToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 }

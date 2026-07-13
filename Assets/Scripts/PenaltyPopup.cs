@@ -2,7 +2,6 @@
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
-using UnityEngine.UI;
 
 public class PenaltyPopup : MonoBehaviour
 {
@@ -34,19 +33,20 @@ public class PenaltyPopup : MonoBehaviour
         popup = textObj.AddComponent<TextMeshProUGUI>();
 
         popup.text = "";
-        popup.fontSize = 42;
+        popup.fontSize = 40;
         popup.alignment = TextAlignmentOptions.Center;
         popup.color = Color.red;
         popup.fontStyle = FontStyles.Bold;
+        popup.lineSpacing = 25f; // JARAK SPASI
 
         RectTransform rt = popup.rectTransform;
 
-        rt.anchorMin = new Vector2(0.5f, 0.8f);
-        rt.anchorMax = new Vector2(0.5f, 0.8f);
+        rt.anchorMin = new Vector2(0.5f, 0.5f);
+        rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
 
-        rt.sizeDelta = new Vector2(800, 150);
-        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = new Vector2(800, 250);
+        rt.anchoredPosition = new Vector2(0, 100);
     }
 
     public void ShowPenalty()
@@ -60,8 +60,8 @@ public class PenaltyPopup : MonoBehaviour
         popup.gameObject.SetActive(true);
 
         popup.text =
-            "<color=#FF3333><size=52>⚠ MENABRAK RINTANGAN</size></color>\n" +
-            "<color=#FFD700><size=42>-3 DETIK</size></color>";
+            "<color=#FF3333><size=48> MENABRAK RINTANGAN</size></color>\n" +
+            "<color=#FFD700><size=40>⏱️ -3 DETIK</size></color>";
 
         popup.alpha = 1;
         popup.transform.localScale = Vector3.one * 0.5f;
@@ -71,28 +71,21 @@ public class PenaltyPopup : MonoBehaviour
         while (t < 0.25f)
         {
             t += Time.deltaTime;
-
-            popup.transform.localScale =
-                Vector3.Lerp(Vector3.one * 0.5f,
-                             Vector3.one,
-                             t / 0.25f);
-
+            popup.transform.localScale = Vector3.Lerp(Vector3.one * 0.5f, Vector3.one, t / 0.25f);
             yield return null;
         }
 
         yield return new WaitForSeconds(1.2f);
 
         t = 0;
-
         while (t < 0.4f)
         {
             t += Time.deltaTime;
-
             popup.alpha = Mathf.Lerp(1, 0, t / 0.4f);
-
             yield return null;
         }
 
         popup.text = "";
+        popup.gameObject.SetActive(false);
     }
 }

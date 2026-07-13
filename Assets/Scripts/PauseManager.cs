@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -20,6 +20,7 @@ public class PauseManager : MonoBehaviour
     [Header("Control UI")]
     public GameObject steeringUI;
     public GameObject tapTapUI;
+    public GameObject gyroUI;
 
     void Start()
     {
@@ -38,20 +39,19 @@ public class PauseManager : MonoBehaviour
         if (music == 1)
         {
             bgm.volume = 0.4f;
-
             musicButton.SetActive(true);
             muteButton.SetActive(false);
         }
         else
         {
             bgm.volume = 0f;
-
             musicButton.SetActive(false);
             muteButton.SetActive(true);
         }
 
+        ApplyControlUI();
         //====================
-        // CONTROL
+        // CONTROL STATUS & UI
         //====================
 
         int control = PlayerPrefs.GetInt("ControlType", 0);
@@ -71,29 +71,21 @@ public class PauseManager : MonoBehaviour
                 break;
         }
 
-        ApplyControlUI();
+        steeringUI.SetActive(control == 0);
+        tapTapUI.SetActive(control == 1);
+        gyroUI.SetActive(control == 2);
     }
+
+    //====================
+    // APPLY CONTROL UI
+    //====================
 
     void ApplyControlUI()
     {
         int control = PlayerPrefs.GetInt("ControlType", 0);
-
-        steeringUI.SetActive(false);
-        tapTapUI.SetActive(false);
-
-        switch (control)
-        {
-            case 0:
-                steeringUI.SetActive(true);
-                break;
-
-            case 1:
-                tapTapUI.SetActive(true);
-                break;
-
-            case 2:
-                break;
-        }
+        steeringUI.SetActive(control == 0);
+        tapTapUI.SetActive(control == 1);
+        gyroUI.SetActive(control == 2);
     }
 
     //====================
@@ -104,7 +96,6 @@ public class PauseManager : MonoBehaviour
     {
         pausePanel.SetActive(true);
         overlay.SetActive(true);
-
         Time.timeScale = 0f;
     }
 
@@ -113,7 +104,6 @@ public class PauseManager : MonoBehaviour
         pausePanel.SetActive(false);
         settingPanel.SetActive(false);
         overlay.SetActive(false);
-
         Time.timeScale = 1f;
     }
 
@@ -141,9 +131,7 @@ public class PauseManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("ControlType", 0);
         PlayerPrefs.Save();
-
         controlStatus.text = "Current :\nSteering";
-
         ApplyControlUI();
     }
 
@@ -151,9 +139,7 @@ public class PauseManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("ControlType", 1);
         PlayerPrefs.Save();
-
         controlStatus.text = "Current :\nTap Tap";
-
         ApplyControlUI();
     }
 
@@ -161,9 +147,7 @@ public class PauseManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("ControlType", 2);
         PlayerPrefs.Save();
-
         controlStatus.text = "Current :\nGyroscope";
-
         ApplyControlUI();
     }
 
@@ -174,10 +158,8 @@ public class PauseManager : MonoBehaviour
     public void MusicOff()
     {
         bgm.volume = 0f;
-
         PlayerPrefs.SetInt("Music", 0);
         PlayerPrefs.Save();
-
         musicButton.SetActive(false);
         muteButton.SetActive(true);
     }
@@ -185,10 +167,8 @@ public class PauseManager : MonoBehaviour
     public void MusicOn()
     {
         bgm.volume = 0.4f;
-
         PlayerPrefs.SetInt("Music", 1);
         PlayerPrefs.Save();
-
         musicButton.SetActive(true);
         muteButton.SetActive(false);
     }
@@ -200,10 +180,7 @@ public class PauseManager : MonoBehaviour
     public void Restart()
     {
         Time.timeScale = 1f;
-
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     //====================
@@ -213,7 +190,6 @@ public class PauseManager : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
-
         SceneManager.LoadScene("MainMenu");
     }
 }

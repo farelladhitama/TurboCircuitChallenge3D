@@ -17,12 +17,12 @@ public class TutorialManager : MonoBehaviour
         okButton.onClick.AddListener(StartGame);
     }
 
-    void StartGame()
+    public void StartGame()
     {
-        // lanjutkan waktu
+        tutorialPanel.SetActive(false);
+
         Time.timeScale = 1f;
 
-        // mulai countdown
         countdownManager.StartCountdown();
 
         Debug.Log("Game Dimulai");

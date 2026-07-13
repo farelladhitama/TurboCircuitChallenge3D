@@ -1,10 +1,10 @@
 # ninja log v5
-40	3977	8050603256101268	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b58d6771f6445c83
-55	4051	8050603256956209	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	53be17faad6683c2
-29	4071	8050603256758735	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	cc4bcb79247d4d14
-84	4227	8050603258692435	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	a03fcc78c2ed64a6
-17	4246	8050603259080768	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	660eef6f86112168
-70	4641	8050603263174880	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	9ba4dc9ec21f97a1
-152	4742	8050603264248361	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	a8d2f2b531eaafe8
-2	4866	8050603265441384	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	95b328d92556d758
-4866	5109	8050603267957796	C:/Users/ADVAN WORKPLUS/Documents/KULIAH/SEMESTER 6/UTS GAME 3D/TurboCircuitChallenge3D/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4ts6y1k1/obj/arm64-v8a/libgame.so	68da283688d33055
+45	1890	8055752606310526	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	b58d6771f6445c83
+26	1902	8055752606451894	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	53be17faad6683c2
+19	1935	8055752606799289	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	cc4bcb79247d4d14
+56	1971	8055752607116283	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	a03fcc78c2ed64a6
+0	2003	8055752607470321	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	660eef6f86112168
+66	2183	8055752609235591	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	a8d2f2b531eaafe8
+36	2213	8055752609597184	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	9ba4dc9ec21f97a1
+12	2306	8055752610511114	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	95b328d92556d758
+2306	2496	8055752612452139	C:/Users/ADVAN WORKPLUS/Documents/KULIAH/SEMESTER 6/UTS GAME 3D/TurboCircuitChallenge3D/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4ts6y1k1/obj/arm64-v8a/libgame.so	68da283688d33055
